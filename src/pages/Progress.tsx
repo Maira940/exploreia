@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { moduleDisplayName } from '@/lib/module-presentation';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -49,14 +50,7 @@ export default function ProgressPage() {
   const completionPercentage = (completedModules / totalModules) * 100;
 
   const getModuleDisplayName = (moduleName: string) => {
-    const names: { [key: string]: string } = {
-      'introducao': 'Módulo 1: Introdução à IA',
-      'fundamentos': 'Módulo 2: Fundamentos do ML',
-      'deep-learning': 'Módulo 3: Deep Learning',
-      'aplicacoes': 'Módulo 4: Aplicações Práticas',
-      'etica': 'Módulo 5: Ética e Futuro da IA'
-    };
-    return names[moduleName] || moduleName;
+    return moduleDisplayName(moduleName);
   };
 
   if (loading) {
@@ -147,7 +141,7 @@ export default function ProgressPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Progress value={completionPercentage} className="w-full" />
+              <Progress aria-label={`${completedModules} de 5 módulos concluídos`} value={completionPercentage} className="w-full" />
               <p className="text-sm text-muted-foreground">
                 {completedModules} de {totalModules} módulos concluídos ({Math.round(completionPercentage)}%)
               </p>
@@ -179,7 +173,7 @@ export default function ProgressPage() {
                   {progress.map((moduleProgress) => (
                     <div
                       key={moduleProgress.id}
-                      className="flex items-center justify-between p-4 border rounded-lg"
+                      data-module={moduleProgress.module_name} className="module-card module-theme flex flex-wrap gap-4 items-center justify-between p-4 border rounded-lg"
                     >
                       <div className="space-y-1">
                         <h4 className="font-medium">
@@ -194,11 +188,11 @@ export default function ProgressPage() {
                       </div>
                       <div className="text-right space-y-1">
                         <div className="flex items-center gap-2">
-                          <Trophy className="h-4 w-4 text-yellow-500" />
+                          <Trophy className="h-4 w-4 text-primary" />
                           <span className="font-medium">{moduleProgress.score} pontos</span>
                         </div>
                         {moduleProgress.is_completed ? (
-                          <span className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-green-100 text-green-800">
+                          <span className="completed-badge">
                             ✓ Concluído
                           </span>
                         ) : (

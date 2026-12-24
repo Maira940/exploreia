@@ -157,13 +157,13 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <main className="auth-page min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
             <img src={exploreIALogo} alt="Explore IA Logo" className="h-16 w-16" />
           </div>
-          <CardTitle className="text-2xl font-bold">Explore IA</CardTitle>
+          <h1 className="text-3xl font-bold">Explore IA</h1>
           <CardDescription>
             Plataforma de ensino sobre Inteligência Artificial
           </CardDescription>
@@ -321,6 +321,6 @@ export default function Auth() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 }

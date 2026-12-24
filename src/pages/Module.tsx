@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import VideoDetails from '@/components/VideoDetails';
 import { useParams, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -159,9 +160,9 @@ function InteractiveExercise() {
         <div className="space-y-3">
           <p className="font-medium">Qual tipo de aprendizado está sendo utilizado?</p>
           {scenario.options.map((option) => (
-            <div
+            <button type="button" aria-pressed={selectedAnswer === option.id} disabled={showResult}
               key={option.id}
-              className={`p-3 border rounded-lg cursor-pointer transition-colors ${
+              className={`answer-option transition-colors ${
                 selectedAnswer === option.id
                   ? 'border-primary bg-primary/10'
                   : 'border-border hover:border-primary/50'
@@ -171,33 +172,33 @@ function InteractiveExercise() {
               <div className="flex items-center justify-between">
                 <span className="text-sm">{option.text}</span>
                 {showResult && option.id === scenario.correct && (
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <CheckCircle className="h-5 w-5 text-success" />
                 )}
                 {showResult && selectedAnswer === option.id && option.id !== scenario.correct && (
-                  <span className="text-red-500">✗</span>
+                  <span className="text-danger">✗</span>
                 )}
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
         {showResult && (
-          <div className={`p-4 border rounded-lg ${
+          <div role="status" aria-live="polite" className={`p-4 border rounded-lg ${
             selectedAnswer === scenario.correct 
-              ? 'bg-green-50 dark:bg-green-950 border-green-200' 
-              : 'bg-red-50 dark:bg-red-950 border-red-200'
+              ? 'bg-success-soft border-success' 
+              : 'bg-danger-soft border-danger'
           }`}>
             <p className={`font-medium mb-2 ${
               selectedAnswer === scenario.correct 
-                ? 'text-green-800 dark:text-green-200' 
-                : 'text-red-800 dark:text-red-200'
+                ? 'text-success' 
+                : 'text-danger'
             }`}>
               {selectedAnswer === scenario.correct ? '✅ Correto! +10 pontos' : '❌ Incorreto'}
             </p>
             <p className={`text-sm ${
               selectedAnswer === scenario.correct 
-                ? 'text-green-700 dark:text-green-300' 
-                : 'text-red-700 dark:text-red-300'
+                ? 'text-success' 
+                : 'text-danger'
             }`}>
               <strong>Explicação:</strong> {scenario.explanation}
             </p>
@@ -331,9 +332,9 @@ function IntroducaoExercise() {
 
         <div className="space-y-3">
           {scenario.options.map((option) => (
-            <div
+            <button type="button" aria-pressed={selectedAnswer === option.id} disabled={showResult}
               key={option.id}
-              className={`p-3 border rounded-lg cursor-pointer transition-colors ${
+              className={`answer-option transition-colors ${
                 selectedAnswer === option.id
                   ? 'border-primary bg-primary/10'
                   : 'border-border hover:border-primary/50'
@@ -343,33 +344,33 @@ function IntroducaoExercise() {
               <div className="flex items-center justify-between">
                 <span className="text-sm">{option.text}</span>
                 {showResult && option.id === scenario.correct && (
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <CheckCircle className="h-5 w-5 text-success" />
                 )}
                 {showResult && selectedAnswer === option.id && option.id !== scenario.correct && (
-                  <span className="text-red-500">✗</span>
+                  <span className="text-danger">✗</span>
                 )}
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
         {showResult && (
-          <div className={`p-4 border rounded-lg ${
+          <div role="status" aria-live="polite" className={`p-4 border rounded-lg ${
             selectedAnswer === scenario.correct 
-              ? 'bg-green-50 dark:bg-green-950 border-green-200' 
-              : 'bg-red-50 dark:bg-red-950 border-red-200'
+              ? 'bg-success-soft border-success' 
+              : 'bg-danger-soft border-danger'
           }`}>
             <p className={`font-medium mb-2 ${
               selectedAnswer === scenario.correct 
-                ? 'text-green-800 dark:text-green-200' 
-                : 'text-red-800 dark:text-red-200'
+                ? 'text-success' 
+                : 'text-danger'
             }`}>
               {selectedAnswer === scenario.correct ? '✅ Correto! +10 pontos' : '❌ Incorreto'}
             </p>
             <p className={`text-sm ${
               selectedAnswer === scenario.correct 
-                ? 'text-green-700 dark:text-green-300' 
-                : 'text-red-700 dark:text-red-300'
+                ? 'text-success' 
+                : 'text-danger'
             }`}>
               <strong>Explicação:</strong> {scenario.explanation}
             </p>
@@ -420,7 +421,7 @@ function IntroducaoContent() {
             Compreenda os fundamentos da IA e sua importância no mundo moderno
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6 text-justify">
+        <CardContent className="space-y-6 text-left leading-relaxed">
           <div className="prose max-w-none">
             <p className="text-lg leading-relaxed">
               A <strong>Inteligência Artificial (IA)</strong> é a capacidade de máquinas e sistemas 
@@ -478,7 +479,7 @@ function IntroducaoContent() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="aspect-video">
+          <div id="assistir" tabIndex={-1} className="aspect-video">
             <iframe
               width="100%"
               height="100%"
@@ -490,6 +491,7 @@ function IntroducaoContent() {
               className="rounded-lg"
             ></iframe>
           </div>
+          <VideoDetails videoId="etPgxYBNGrM" />
         </CardContent>
       </Card>
 
@@ -511,7 +513,7 @@ function FundamentosMLContent() {
             Entenda as distinções fundamentais entre esses conceitos
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6 text-justify">
+        <CardContent className="space-y-6 text-left leading-relaxed">
           <div className="grid gap-6 md:grid-cols-3">
             <div className="p-4 border rounded-lg">
               <h4 className="font-semibold text-lg mb-2">Inteligência Artificial</h4>
@@ -562,7 +564,7 @@ function FundamentosMLContent() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="aspect-video">
+          <div id="assistir" tabIndex={-1} className="aspect-video">
             <iframe
               width="100%"
               height="100%"
@@ -574,6 +576,7 @@ function FundamentosMLContent() {
               className="rounded-lg"
             ></iframe>
           </div>
+          <VideoDetails videoId="KxkP6Zv_7y0" />
         </CardContent>
       </Card>
 
@@ -714,9 +717,9 @@ function DataAlgorithmsExercise() {
         <div className="space-y-3">
           <p className="font-medium">Qual é a melhor resposta?</p>
           {scenario.options.map((option) => (
-            <div
+            <button type="button" aria-pressed={selectedAnswer === option.id} disabled={showResult}
               key={option.id}
-              className={`p-3 border rounded-lg cursor-pointer transition-colors ${
+              className={`answer-option transition-colors ${
                 selectedAnswer === option.id
                   ? 'border-primary bg-primary/10'
                   : 'border-border hover:border-primary/50'
@@ -726,33 +729,33 @@ function DataAlgorithmsExercise() {
               <div className="flex items-center justify-between">
                 <span className="text-sm">{option.text}</span>
                 {showResult && option.id === scenario.correct && (
-                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <CheckCircle className="h-5 w-5 text-success" />
                 )}
                 {showResult && selectedAnswer === option.id && option.id !== scenario.correct && (
-                  <span className="text-red-500">✗</span>
+                  <span className="text-danger">✗</span>
                 )}
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
         {showResult && (
-          <div className={`p-4 border rounded-lg ${
+          <div role="status" aria-live="polite" className={`p-4 border rounded-lg ${
             selectedAnswer === scenario.correct 
-              ? 'bg-green-50 dark:bg-green-950 border-green-200' 
-              : 'bg-red-50 dark:bg-red-950 border-red-200'
+              ? 'bg-success-soft border-success' 
+              : 'bg-danger-soft border-danger'
           }`}>
             <p className={`font-medium mb-2 ${
               selectedAnswer === scenario.correct 
-                ? 'text-green-800 dark:text-green-200' 
-                : 'text-red-800 dark:text-red-200'
+                ? 'text-success' 
+                : 'text-danger'
             }`}>
               {selectedAnswer === scenario.correct ? '✅ Correto! +10 pontos' : '❌ Incorreto'}
             </p>
             <p className={`text-sm ${
               selectedAnswer === scenario.correct 
-                ? 'text-green-700 dark:text-green-300' 
-                : 'text-red-700 dark:text-red-300'
+                ? 'text-success' 
+                : 'text-danger'
             }`}>
               <strong>Explicação:</strong> {scenario.explanation}
             </p>
@@ -805,7 +808,7 @@ function DadosAlgoritmosContent() {
             Entenda por que os dados são o combustível da IA
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6 text-justify">
+        <CardContent className="space-y-6 text-left leading-relaxed">
           <p className="text-lg leading-relaxed">
             Os dados são o <strong>combustível da IA</strong>. Sem dados de qualidade, 
             mesmo os algoritmos mais sofisticados não conseguem produzir resultados úteis.
@@ -868,7 +871,7 @@ function DadosAlgoritmosContent() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="aspect-video">
+          <div id="assistir" tabIndex={-1} className="aspect-video">
             <iframe
               width="100%"
               height="100%"
@@ -880,6 +883,7 @@ function DadosAlgoritmosContent() {
               className="rounded-lg"
             ></iframe>
           </div>
+          <VideoDetails videoId="jp36b6J8Yd4" />
         </CardContent>
       </Card>
 
@@ -1052,6 +1056,7 @@ function RedesNeuraisExercise() {
           {currentQ.type === 'essay' ? (
             <div className="space-y-2">
               <Textarea
+                aria-label="Sua resposta discursiva"
                 value={essayAnswer}
                 onChange={(e) => setEssayAnswer(e.target.value)}
                 placeholder={currentQ.placeholder}
@@ -1123,7 +1128,7 @@ function RedesNeuraisContent() {
             Entenda como funcionam as redes neurais artificiais
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6 text-justify">
+        <CardContent className="space-y-6 text-left leading-relaxed">
           <p className="text-lg leading-relaxed">
             As <strong>Redes Neurais Artificiais</strong> são sistemas computacionais inspirados 
             no funcionamento do cérebro humano, compostos por neurônios artificiais conectados 
@@ -1188,7 +1193,7 @@ function RedesNeuraisContent() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="aspect-video">
+          <div id="assistir" tabIndex={-1} className="aspect-video">
             <iframe
               width="100%"
               height="100%"
@@ -1200,6 +1205,7 @@ function RedesNeuraisContent() {
               className="rounded-lg"
             ></iframe>
           </div>
+          <VideoDetails videoId="N4V8KEAOV-c" />
         </CardContent>
       </Card>
 
@@ -1383,6 +1389,7 @@ function EthicsExercise() {
           
           {currentQuestion.type === 'essay' ? (
             <Textarea
+                aria-label="Sua resposta discursiva"
               placeholder={currentQuestion.placeholder}
               value={answers[currentQuestion.id] || ''}
               onChange={(e) => handleAnswerChange(currentQuestion.id, e.target.value)}
@@ -1392,9 +1399,9 @@ function EthicsExercise() {
           ) : (
             <div className="space-y-2">
               {currentQuestion.options?.map((option) => (
-                <div
+                <button type="button" aria-pressed={answers[currentQuestion.id] === option.id}
                   key={option.id}
-                  className={`p-3 border rounded-lg cursor-pointer transition-colors ${
+                  className={`answer-option transition-colors ${
                     answers[currentQuestion.id] === option.id
                       ? 'border-primary bg-primary/10'
                       : 'border-border hover:border-primary/50'
@@ -1402,7 +1409,7 @@ function EthicsExercise() {
                   onClick={() => handleAnswerChange(currentQuestion.id, option.id)}
                 >
                   <span className="text-sm">{option.text}</span>
-                </div>
+                </button>
               ))}
             </div>
           )}
@@ -1440,7 +1447,7 @@ function IAEticaContent() {
             Compreenda os desafios éticos do uso da IA
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6 text-justify">
+        <CardContent className="space-y-6 text-left leading-relaxed">
           <p className="text-lg leading-relaxed">
             Com o avanço da IA, surgem questões éticas importantes sobre como essas 
             tecnologias devem ser desenvolvidas e utilizadas de forma responsável.
@@ -1485,7 +1492,7 @@ function IAEticaContent() {
           <h3 className="text-xl font-semibold mt-6 mb-4">Diretrizes para Uso Responsável</h3>
           <div className="space-y-3">
             <div className="p-3 bg-green-50 dark:bg-green-950 border border-green-200 rounded-lg">
-              <h4 className="font-semibold text-green-700 dark:text-green-300">✓ Inclusividade</h4>
+              <h4 className="font-semibold text-success">✓ Inclusividade</h4>
               <p className="text-sm">Garantir que a IA beneficie todos os grupos da sociedade</p>
             </div>
             <div className="p-3 bg-blue-50 dark:bg-blue-950 border border-blue-200 rounded-lg">
@@ -1515,11 +1522,11 @@ function IAEticaContent() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="aspect-video">
+          <div id="assistir" tabIndex={-1} className="aspect-video">
             <iframe
               width="100%"
               height="100%"
-              src="https://www.youtube.com/embed/y-HPMZ8h_Iw"
+              src="https://www.youtube.com/embed/PVs9jg1XRU8"
               title="IA e Questões Éticas"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -1527,6 +1534,7 @@ function IAEticaContent() {
               className="rounded-lg"
             ></iframe>
           </div>
+          <VideoDetails videoId="PVs9jg1XRU8" />
         </CardContent>
       </Card>
 
@@ -1585,7 +1593,7 @@ export default function Module() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div data-module={moduleId} className="module-page module-theme min-h-screen bg-background">
       <header className="border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
@@ -1602,9 +1610,13 @@ export default function Module() {
 
       <main className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto space-y-8">
-          {moduleContent.content}
+          <nav aria-label="Etapas do módulo" className="learning-steps">
+            <a href="#ler">1. Ler o conteúdo</a><a href="#assistir">2. Assistir ao vídeo</a><a href="#praticar">3. Praticar</a>
+          </nav>
+          <div id="ler" tabIndex={-1} className="space-y-8">{moduleContent.content}</div>
           
-          <div className="pt-8 border-t space-y-4">
+          <div id="praticar" tabIndex={-1} className="pt-8 border-t space-y-4">
+            <h2 className="text-xl font-bold text-center">3. Praticar seus conhecimentos</h2>
             {moduleContent.hasQuiz && (
               <div className="text-center">
                 <Button asChild size="lg">

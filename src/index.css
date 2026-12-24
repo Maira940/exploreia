@@ -8,7 +8,7 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 220 40% 98%;
     --foreground: 222.2 84% 4.9%;
 
     --card: 0 0% 100%;
@@ -17,14 +17,14 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 222.2 47.4% 11.2%;
+    --primary: 218 77% 40%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
 
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 218 18% 38%;
 
     --accent: 210 40% 96.1%;
     --accent-foreground: 222.2 47.4% 11.2%;
@@ -36,7 +36,7 @@ All colors MUST be HSL.
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
 
-    --radius: 0.5rem;
+    --radius: 0.9rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -101,5 +101,93 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+@layer base {
+  :root {
+    --module-intro: 218 77% 40%;
+    --module-ml: 153 70% 28%;
+    --module-data: 24 90% 34%;
+    --module-neural: 267 62% 41%;
+    --module-ethics: 330 70% 37%;
+    --success: 150 65% 26%;
+    --success-soft: 145 50% 95%;
+    --danger: 0 70% 38%;
+    --danger-soft: 0 70% 97%;
+    --hero-start: 220 75% 30%;
+    --hero-end: 267 55% 32%;
+    --hero-foreground: 0 0% 100%;
+    --hero-button: 0 0% 100%;
+    --hero-button-foreground: 220 75% 30%;
+  }
+  html { scroll-padding-top: 1rem; }
+  body { line-height: 1.65; }
+  :focus-visible { outline: 3px solid hsl(var(--ring)) !important; outline-offset: 4px; }
+  a, button, input, textarea { touch-action: manipulation; }
+  button, a { overflow-wrap: anywhere; }
+  input, textarea { font-size: 1rem !important; }
+  .high-contrast {
+    --background: 0 0% 0%; --foreground: 0 0% 100%;
+    --card: 0 0% 0%; --card-foreground: 0 0% 100%;
+    --popover: 0 0% 0%; --popover-foreground: 0 0% 100%;
+    --primary: 55 100% 65%; --primary-foreground: 0 0% 0%;
+    --muted: 0 0% 12%; --muted-foreground: 0 0% 92%;
+    --secondary: 0 0% 15%; --secondary-foreground: 0 0% 100%;
+    --accent: 0 0% 15%; --accent-foreground: 0 0% 100%;
+    --border: 0 0% 75%; --input: 0 0% 75%; --ring: 55 100% 65%;
+    --destructive: 0 100% 80%; --destructive-foreground: 0 0% 0%;
+    --module-intro: 210 100% 80%; --module-ml: 150 85% 78%;
+    --module-data: 30 100% 78%; --module-neural: 270 100% 85%; --module-ethics: 330 100% 83%;
+    --success: 150 85% 78%; --success-soft: 0 0% 8%;
+    --danger: 0 100% 80%; --danger-soft: 0 0% 8%;
+    --hero-start: 0 0% 0%; --hero-end: 0 0% 0%; --hero-foreground: 0 0% 100%;
+    --hero-button: 55 100% 65%; --hero-button-foreground: 0 0% 0%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+@layer components {
+  .accessibility-bar { background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border)); }
+  .skip-link { position: fixed; top: 0.5rem; left: 1rem; z-index: 10000; padding: 0.75rem 1rem; border-radius: 0.5rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); transform: translateY(-200%); }
+  .skip-link:focus { transform: translateY(0); }
+  .welcome-banner { background: linear-gradient(115deg, hsl(var(--hero-start)), hsl(var(--hero-end))); color: hsl(var(--hero-foreground)); }
+  .welcome-eyebrow { border-color: hsl(var(--hero-foreground) / 0.4); }
+  .welcome-cta, .welcome-cta:hover { background: hsl(var(--hero-button)); color: hsl(var(--hero-button-foreground)); }
+  .auth-page { background: radial-gradient(ellipse at top, hsl(var(--module-intro) / 0.09), transparent 60%), hsl(var(--background)); }
+  .module-theme { --primary: var(--module-color); --ring: var(--module-color); }
+  [data-module="introducao"] { --module-color: var(--module-intro); }
+  [data-module="fundamentos-ml"] { --module-color: var(--module-ml); }
+  [data-module="dados-algoritmos"] { --module-color: var(--module-data); }
+  [data-module="redes-neurais"] { --module-color: var(--module-neural); }
+  [data-module="ia-etica"] { --module-color: var(--module-ethics); }
+  .module-card { border-top: 4px solid hsl(var(--module-color)); box-shadow: 0 8px 25px hsl(var(--foreground) / 0.04); }
+  .module-icon { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 0.85rem; background: hsl(var(--module-color) / 0.1); color: hsl(var(--module-color)); }
+  .module-dot { width: 0.35rem; height: 0.35rem; border-radius: 100%; flex-shrink: 0; background: hsl(var(--module-color)); }
+  .module-page > header, .quiz-page > header { border-bottom: 3px solid hsl(var(--module-color)); background: hsl(var(--module-color) / 0.06); }
+  .module-page h2, .module-page h3 { line-height: 1.4; }
+  .module-page main p, .module-page main li { line-height: 1.85; }
+  .module-page main li + li { margin-top: 0.65rem; }
+  .module-page main > div > div > div { scroll-margin-top: 1rem; }
+  .learning-steps { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 1rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius); background: hsl(var(--card)); }
+  .learning-steps a { min-height: 2.75rem; display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 8rem; font-weight: 600; color: hsl(var(--primary)); }
+  .answer-option { width: 100%; min-height: 3rem; padding: 1rem; border: 1px solid hsl(var(--border)); border-radius: 0.6rem; background: hsl(var(--card)); text-align: left; }
+  .answer-option[aria-pressed="true"], .quiz-option:has([data-state="checked"]) { border-color: hsl(var(--primary)); background: hsl(var(--primary) / 0.08); box-shadow: inset 3px 0 hsl(var(--primary)); }
+  .quiz-option { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; border: 1px solid hsl(var(--border)); border-radius: 0.6rem; }
+  .quiz-option label { min-height: 2.75rem; display: flex; align-items: center; line-height: 1.6; padding-block: 0.5rem; }
+  .completed-badge { display: inline-flex; align-items: center; border-radius: 100%; border-radius: 2rem; padding: 0.25rem 0.75rem; font-size: 0.8rem; font-weight: 600; color: hsl(var(--success)); background: hsl(var(--success-soft)); border: 1px solid hsl(var(--success)); }
+  .high-contrast .module-theme { --primary-foreground: 0 0% 0%; }
+  .high-contrast .welcome-banner { border-bottom: 1px solid hsl(var(--border)); }
+  .high-contrast .auth-page { background: hsl(var(--background)); }
+  .high-contrast a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .container { padding-left: 1rem; padding-right: 1rem; }
+    header h1 { font-size: 1.3rem !important; }
+    header .flex { flex-wrap: wrap; }
+    .module-page main, .quiz-page main { padding-top: 1.5rem; }
+    .module-page main > div > div, .quiz-page main > div > div { min-width: 0; }
+    .module-page [class*="p-6"], .quiz-page [class*="p-6"] { padding-left: 1rem; padding-right: 1rem; }
+    .quiz-option { flex-wrap: wrap; }
+    .quiz-option label { min-width: 65%; }
   }
 }

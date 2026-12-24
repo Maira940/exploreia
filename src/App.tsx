@@ -13,6 +13,7 @@ import Progress from "./pages/Progress";
 import Profile from "./pages/Profile";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
+import AccessibilityControls from "./components/AccessibilityControls";
 
 const queryClient = new QueryClient();
 
@@ -93,7 +94,10 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <AppRoutes />
+          <AccessibilityControls />
+          <div id="conteudo-principal" tabIndex={-1}>
+            <AppRoutes />
+          </div>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>

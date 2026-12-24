@@ -19,6 +19,15 @@ export default {
 		},
 		extend: {
 			colors: {
+				'module-intro': 'hsl(var(--module-intro))',
+				'module-ml': 'hsl(var(--module-ml))',
+				'module-data': 'hsl(var(--module-data))',
+				'module-neural': 'hsl(var(--module-neural))',
+				'module-ethics': 'hsl(var(--module-ethics))',
+				'success': 'hsl(var(--success))',
+				'success-soft': 'hsl(var(--success-soft))',
+				'danger': 'hsl(var(--danger))',
+				'danger-soft': 'hsl(var(--danger-soft))',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

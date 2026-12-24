@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { moduleDisplayName } from '@/lib/module-presentation';
 import { useParams, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -192,7 +193,7 @@ export default function Quiz() {
   // Tela de regras antes do quiz
   if (showRules) {
     return (
-      <div className="min-h-screen bg-background">
+      <div data-module={moduleId} className="quiz-page module-theme min-h-screen bg-background">
         <header className="border-b">
           <div className="container mx-auto px-4 py-4">
             <div className="flex items-center gap-4">
@@ -202,7 +203,7 @@ export default function Quiz() {
                   Voltar
                 </Link>
               </Button>
-              <h1 className="text-2xl font-bold">Quiz - {moduleId}</h1>
+              <h1 className="text-2xl font-bold">Quiz — {moduleDisplayName(moduleId)}</h1>
             </div>
           </div>
         </header>
@@ -266,7 +267,7 @@ export default function Quiz() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div data-module={moduleId} className="quiz-page module-theme min-h-screen bg-background">
       <header className="border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
@@ -276,7 +277,7 @@ export default function Quiz() {
                 Voltar
               </Link>
             </Button>
-            <h1 className="text-2xl font-bold">Quiz - {moduleId}</h1>
+            <h1 className="text-2xl font-bold">Quiz — {moduleDisplayName(moduleId)}</h1>
             <span className="text-sm text-muted-foreground">
               {currentQuizIndex + 1} de {quizzes.length}
             </span>
@@ -294,31 +295,33 @@ export default function Quiz() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <h3 className="text-lg font-medium">{currentQuiz.question}</h3>
+              <h3 id="quiz-question" className="text-lg font-medium">{currentQuiz.question}</h3>
               
               <RadioGroup
+                aria-labelledby="quiz-question"
                 key={currentQuizIndex}
                 value={selectedAnswer}
                 onValueChange={setSelectedAnswer}
                 disabled={showResult}
               >
                 {shuffledOptions.map((option, index) => (
-                  <div key={`${option.value}-${index}`} className="flex items-center space-x-2">
+                  <div key={`${option.value}-${index}`} className="quiz-option">
                     <RadioGroupItem value={option.value} id={option.value} />
                     <Label htmlFor={option.value} className="flex-1 cursor-pointer">
                       {String.fromCharCode(97 + index)}) {option.text}
                     </Label>
                     {showResult && currentQuiz.correct_answer === option.value && (
-                      <CheckCircle className="h-5 w-5 text-green-500" />
+                      <span className="text-sm font-semibold text-success">✓ Correta</span>
                     )}
                     {showResult && selectedAnswer === option.value && currentQuiz.correct_answer !== option.value && (
-                      <XCircle className="h-5 w-5 text-red-500" />
+                      <span className="text-sm font-semibold text-danger">✗ Incorreta</span>
                     )}
                   </div>
                 ))}
               </RadioGroup>
 
-              <div className="flex gap-4">
+              {showResult && <p role="status" aria-live="polite" className={`rounded-lg border p-4 font-semibold ${isCorrect ? 'text-success bg-success-soft' : 'text-danger bg-danger-soft'}`}>{isCorrect ? `Parabéns, você acertou! +${currentQuiz.points} pontos` : 'Resposta incorreta.'}</p>}
+              <div className="flex flex-wrap gap-4">
                 {!showResult ? (
                   <Button 
                     onClick={handleAnswerSubmit}
