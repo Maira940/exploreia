@@ -7,8 +7,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import exploreIALogo from '/lovable-uploads/f9c9062a-04be-46fc-9868-7031f233b593.png';
+
+// Lido ao carregar o app, antes de o Supabase processar e limpar o hash da URL
+const initialHashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+const initialHashHasError = Boolean(initialHashParams.get('error') || initialHashParams.get('error_code'));
 
 export default function Auth() {
   const [loginEmail, setLoginEmail] = useState('');
@@ -22,30 +26,41 @@ export default function Auth() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [showReset, setShowReset] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(() => {
+    if (initialHashHasError) return false;
+    return (
+      new URLSearchParams(window.location.search).get('type') === 'recovery' ||
+      initialHashParams.get('type') === 'recovery'
+    );
+  });
   
   const { signIn, signUp } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
-  const location = useLocation();
 
   useEffect(() => {
-    // Check for recovery token in URL
-    const urlParams = new URLSearchParams(location.search);
-    const accessToken = urlParams.get('access_token');
-    const refreshToken = urlParams.get('refresh_token');
-    const type = urlParams.get('type');
-
-    if (accessToken && refreshToken && type === 'recovery') {
-      // Set the session with the tokens
-      supabase.auth.setSession({
-        access_token: accessToken,
-        refresh_token: refreshToken,
+    // Link de recuperação inválido ou expirado: o Supabase devolve o erro no hash da URL
+    if (initialHashHasError && new URLSearchParams(window.location.search).get('type') === 'recovery') {
+      setShowNewPassword(false);
+      setShowReset(true);
+      toast({
+        title: "Link inválido ou expirado",
+        description: "Solicite um novo link de redefinição de senha.",
+        variant: "destructive",
       });
-      setShowNewPassword(true);
-      setShowReset(false);
+      navigate('/auth', { replace: true });
     }
-  }, [location]);
+
+    // Os tokens chegam no hash e o próprio Supabase cria a sessão e emite PASSWORD_RECOVERY
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setShowNewPassword(true);
+        setShowReset(false);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
 
   const handleUpdatePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,7 +95,7 @@ export default function Auth() {
         setShowNewPassword(false);
         setNewPassword('');
         setConfirmPassword('');
-        navigate('/');
+        navigate('/', { replace: true });
       }
     } catch (error: any) {
       toast({
@@ -113,7 +128,7 @@ export default function Auth() {
     
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(resetEmail, {
-        redirectTo: 'https://d8052e83-4185-49d1-ad4e-c8759282f0ed.sandbox.lovable.dev/auth',
+        redirectTo: `${window.location.origin}/auth?type=recovery`,
       });
       
       if (error) {

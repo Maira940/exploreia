@@ -109,7 +109,7 @@ function InteractiveExercise() {
             .upsert({
               user_id: user.id,
               module_name: 'fundamentos-ml',
-              completed: true,
+              is_completed: true,
               score: newScore
             }, {
               onConflict: 'user_id,module_name'
@@ -664,7 +664,7 @@ function DataAlgorithmsExercise() {
             .upsert({
               user_id: user.id,
               module_name: 'dados-algoritmos',
-              completed: true,
+              is_completed: true,
               score: newScore
             }, {
               onConflict: 'user_id,module_name'
