@@ -482,7 +482,7 @@ function IntroducaoContent() {
             <iframe
               width="100%"
               height="100%"
-              src="https://www.youtube.com/embed/CmAcro8YblU"
+              src="https://www.youtube.com/embed/etPgxYBNGrM"
               title="O que é Inteligência Artificial?"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -996,10 +996,10 @@ function RedesNeuraisExercise() {
         .from('progress')
         .upsert({
           user_id: user.id,
-          module_name: "Redes Neurais",
+          module_name: 'redes-neurais',
           is_completed: true,
           score: finalScore
-        });
+        }, { onConflict: 'user_id,module_name' });
     } catch (error) {
       console.error('Erro ao salvar progresso:', error);
     }
